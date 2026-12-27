@@ -59,7 +59,7 @@ npx wrangler deploy
 |------|------|------|
 | `ADMIN_PASSWORD` | ✅ | 管理面板登录密码 |
 | `SUPABASE_URL` | ❌ | Supabase 项目 URL |
-| `SUPABASE_KEY` | ❌ | Supabase anon key |
+| `SUPABASE_KEY` | ❌ | Supabase `service_role` secret key (Worker server-side only; never use public `anon` key) |
 | `UPSTASH_REDIS_URL` | ❌ | Upstash Redis REST URL |
 | `UPSTASH_REDIS_TOKEN` | ❌ | Upstash Redis Token |
 
