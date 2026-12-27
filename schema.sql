@@ -10,7 +10,9 @@
 -- 1. 创建随机 ID 生成函数
 -- ============================================
 CREATE OR REPLACE FUNCTION public.generate_key_id(length INTEGER DEFAULT 6)
-RETURNS TEXT AS $$
+RETURNS TEXT
+SET search_path = public
+AS $$
 DECLARE
   chars TEXT := 'abcdefghijklmnopqrstuvwxyz0123456789';
   result TEXT := '';
@@ -145,7 +147,7 @@ DROP POLICY IF EXISTS "Allow all access with service role" ON public.api_configs
 CREATE POLICY "Allow all access with service role"
   ON public.api_configs
   FOR ALL
-  TO authenticated, anon
+  TO service_role
   USING (true)
   WITH CHECK (true);
 
@@ -186,10 +188,10 @@ COMMENT ON COLUMN public.api_configs.updated_at IS '更新时间';
 -- ============================================
 -- 7. 授权
 -- ============================================
-GRANT ALL ON public.api_configs TO anon;
-GRANT ALL ON public.api_configs TO authenticated;
-GRANT USAGE, SELECT ON SEQUENCE public.api_configs_id_seq TO anon;
-GRANT USAGE, SELECT ON SEQUENCE public.api_configs_id_seq TO authenticated;
+REVOKE ALL ON public.api_configs FROM PUBLIC, anon, authenticated;
+GRANT ALL ON public.api_configs TO service_role;
+REVOKE ALL ON SEQUENCE public.api_configs_id_seq FROM PUBLIC, anon, authenticated;
+GRANT USAGE, SELECT ON SEQUENCE public.api_configs_id_seq TO service_role;
 
 -- ============================================
 -- 完成！
